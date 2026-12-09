@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See JAZZY's FM-1 engine animations up close.">
+  <title>JAZZY — Engine animation</title>
+  <link rel="icon" href="jazzy-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="firmware-links.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="engine-gallery.css">
+  <script type="module" src="engine.mjs?v=hortator"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell bar">
+  <a class="brand" href="./" aria-label="JAZZY home"><img src="jazzy-mark.svg" alt="" width="27" height="27"> JAZZY</a>
+  <nav aria-label="Main navigation"><a href="./#engines" aria-current="true">Engines</a><a href="manual/">Manual</a><a href="installer/">Install</a></nav>
+  <div class="firmware-links" role="group" aria-label="Firmwares and support"><a href="./" aria-current="true"><img class="firmware-mark" src="jazzy-mark.svg" alt="" width="14" height="14">JAZZY</a><a href="../Rhythmer/#home"><img class="firmware-mark" src="rhythmer-mark.svg" alt="" width="14" height="14">RHYTHMER</a><a class="firmware-support" href="../Rhythmer/#support">SUPPORT ↗</a></div>
+</div></header>
+<main class="shell page engine-detail" id="main">
+  <a class="text-link" id="back-to-catalog" href="./#engine-catalog">← All engines</a>
+  <div class="engine-detail-grid" id="engine-detail" hidden>
+    <div class="engine-detail-copy">
+      <p class="label accent" id="engine-family"></p>
+      <h1 id="engine-name"></h1>
+      <p class="lede" id="engine-description"></p>
+      <p class="label" id="engine-sound-count"></p>
+      <p id="lxr-credit-link" hidden><a class="text-link" href="manual/#lxr-credits">Elixir / LXR-02 credits and license →</a></p>
+      <nav class="engine-neighbors" aria-label="Browse engine animations">
+        <a class="button" id="engine-previous"></a>
+        <a class="button" id="engine-next"></a>
+      </nav>
+    </div>
+    <figure class="engine-view">
+      <div class="screen"><img id="engine-animation" width="240" height="240" alt=""></div>
+      <figcaption class="motion-head">
+        <p class="label">FM-1 LCD / 240 × 240</p>
+        <button type="button" id="motion-toggle" class="chip" aria-pressed="false">Pause animations</button>
+      </figcaption>
+    </figure>
+  </div>
+  <p id="engine-not-found" hidden>Engine not found. Choose another animation from the engine gallery.</p>
+  <noscript><p>Enable JavaScript to view this engine’s animation.</p></noscript>
+</main>
+<footer class="shell foot"><span>JAZZY / ENGINE ROOM</span><a href="./#engine-catalog">All engines</a><a href="manual/">Manual</a><a href="installer/">Install</a><a href="manual/#lxr-credits">LXR credits</a></footer>
+</body>
+</html>

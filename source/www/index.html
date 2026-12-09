@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore the unheard. JAZZY brings 31 synth, drum and break engines and 1,221 factory sounds to the M-VAVE FM-1.">
+<title>JAZZY — Explore the unheard. | M-VAVE FM-1 Firmware</title>
+<link rel="icon" href="jazzy-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="firmware-links.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="engine-gallery.css?v=guide-cards">
+<script type="module" src="home.mjs?v=hortator"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell bar">
+<a class="brand" href="./" aria-label="JAZZY home"><img src="jazzy-mark.svg" alt="" width="27" height="27"> JAZZY</a>
+<nav aria-label="Main navigation"><a href="#engines">Engines</a><a href="manual/">Manual</a><a href="installer/">Install</a></nav>
+<div class="firmware-links" role="group" aria-label="Firmwares and support"><a href="./" aria-current="true"><img class="firmware-mark" src="jazzy-mark.svg" alt="" width="14" height="14">JAZZY</a><a href="../Rhythmer/#home"><img class="firmware-mark" src="rhythmer-mark.svg" alt="" width="14" height="14">RHYTHMER</a><a class="firmware-support" href="../Rhythmer/#support">SUPPORT ↗</a></div>
+</div></header>
+<main id="main">
+<section class="shell hero">
+<div class="label hero-line"><span>FREE / OPEN SOURCE / M–VAVE FM–1</span><span>PUBLIC BETA / 0.1.0</span></div>
+<h1 class="masthead">JAZZY</h1>
+<p class="byline">Firmware by Jazzy Rhythmer</p>
+<div class="hero-grid">
+<figure class="hero-boot">
+<div class="screen"><img src="assets/jazzy-startup.png?v=explore-the-unheard" data-motion="assets/jazzy-startup.webp?v=explore-the-unheard" alt="JAZZY OS startup, with its pixel wordmark and six animated instruments" width="240" height="240"></div>
+<figcaption><span>JAZZY OS / FIRMWARE STARTUP</span><span>LCD / 240 × 240</span></figcaption>
+</figure>
+<div class="hero-copy">
+<h2>Explore the unheard.</h2>
+<p class="hero-tagline label accent">A world of sound awaits.</p>
+<p class="intro">JAZZY brings 31 sound engines and 1,221 factory sounds to the M-VAVE FM-1. Wander from warm analog bass to glassy FM keys, shifting wavetables and the snap of an LXR kit. Play a familiar phrase on a different engine and see where it takes you.</p>
+<div class="actions"><a class="button primary" href="installer/">Install JAZZY <span>→</span></a><a class="button" href="#engines">Explore the engines <span>↓</span></a></div>
+</div>
+</div>
+<div class="numbers">
+<div><b>31</b><span>sound engines</span></div><div><b>1,221</b><span>factory sounds</span></div><div><b>595</b><span>LXR drum voices</span></div><div><b>A / B</b><span>Amen and Think</span></div>
+</div>
+</section>
+<section class="shell section" id="engines">
+<div class="section-head"><div><p class="label accent">01 / THE ENGINE ROOM</p><h2>See where a sound takes you.</h2></div><p>Play the same phrase on FMINI-1, MELO CZ and HYDRA. Try it over a vinyl break. Each engine has its own character and controls, and you can jump between them from the same preset browser.</p></div>
+<div class="motion-head"><p class="label">ACTUAL FM-1 SCREEN / SELECT TO ENLARGE</p><button type="button" id="motion-toggle" class="chip" aria-pressed="false">Pause animations</button></div>
+<div class="engine-gallery engine-gallery-featured" id="featured-engines" aria-label="Featured engine animations"></div>
+<div class="listen" id="hear">
+<div><p class="label accent">SOUND DEMOS</p><h3>Hear the engine.</h3><p>Three synth phrases and a six-part LXR beat, rendered in JAZZY.</p><a class="text-link" href="manual/#lxr-credits">Elixir / LXR-02 credits →</a></div>
+<div>
+<div class="auditions" role="group" aria-label="Choose a sound example"><button type="button" class="chip" data-audio="fmini" aria-pressed="true">FMINI-1</button><button type="button" class="chip" data-audio="cz" aria-pressed="false">MELO CZ</button><button type="button" class="chip" data-audio="hydra" aria-pressed="false">HYDRA</button><button type="button" class="chip" data-audio="lxr" aria-pressed="false">LXR KIT</button></div>
+<p class="audition-caption" id="patch-caption" aria-live="polite">Tube Bass · syncopated analog bass</p>
+<audio id="patch-audio" aria-label="Selected engine demo" controls preload="none" src="assets/fmini.wav?v=2"></audio>
+</div>
+</div>
+<div class="catalog-heading" id="engine-catalog"><p class="label accent">THE COMPLETE COLLECTION</p><h3>All engines.</h3></div>
+<div class="catalog-toolbar"><div role="group" aria-label="Filter sound engines" id="engine-filters"><button type="button" class="chip" data-filter="all" aria-pressed="true">All 31</button><button type="button" class="chip" data-filter="synth" aria-pressed="false">Synths 27</button><button type="button" class="chip" data-filter="drum" aria-pressed="false">Drums 3</button><button type="button" class="chip" data-filter="sample" aria-pressed="false">Break 1</button></div><label>Find an engine <input id="engine-search" type="search" placeholder="FM, bass, LXR…"></label></div>
+<p class="label" id="engine-count" aria-live="polite"></p>
+<div class="engine-gallery engine-gallery-catalog" id="engine-grid" aria-label="All engine animations">
+  <a class="engine-card guide-card" id="engine-guide" href="manual/#presets" hidden>
+    <span class="guide-card-face" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 9v17M16 9C13 6 8 5 4 6v16c4-1 9 0 12 4 3-4 8-5 12-4V6c-4-1-9 0-12 3Z"/></svg></span>
+    <span class="engine-card-caption"><b class="engine-card-name">Learn more</b><span class="engine-zoom" aria-hidden="true">↗</span><span class="engine-card-note" id="engine-guide-topic">Browse sounds and presets</span></span>
+  </a>
+</div>
+<noscript><p>Enable JavaScript to browse and enlarge the engine animations.</p></noscript>
+<template id="engine-card">
+  <a class="engine-card">
+    <span class="screen"><img alt="" width="240" height="240" loading="lazy"></span>
+    <span class="engine-card-caption">
+      <b class="engine-card-name"></b><span class="engine-zoom" aria-hidden="true">↗</span>
+      <span class="engine-card-note"></span>
+    </span>
+  </a>
+</template>
+</section>
+<section class="shell section" id="effects">
+<div class="section-head"><div><p class="label accent">02 / SHAPE THE SOUND</p><h2>Watch what the knobs do.</h2></div><p>The motion follows the note, envelope and effect. Change the attack and watch the skater climb. Turn up feedback and watch the echoes travel.</p></div>
+<div class="feature-grid fx-grid">
+<figure><div class="screen"><img src="assets/env.png" data-motion="assets/env.gif" alt="Skater follows the envelope curve on note-on and release" width="240" height="240" loading="lazy"></div><figcaption><b>ENV</b><span>Skate the shape of a note.</span></figcaption></figure>
+<figure><div class="screen"><img src="assets/delay.png" data-motion="assets/delay.gif" alt="Delay animation shows echoes as moving bars" width="240" height="240" loading="lazy"></div><figcaption><b>DELAY</b><span>See the repeats move away.</span></figcaption></figure>
+<figure><div class="screen"><img src="assets/reverb.png" data-motion="assets/reverb.gif" alt="Reverb animation expands around the source" width="240" height="240" loading="lazy"></div><figcaption><b>REVERB</b><span>Read the shape and size of the space.</span></figcaption></figure>
+<figure><div class="screen"><img src="assets/chorus.png" data-motion="assets/chorus.gif" alt="Modulated lines sway in the chorus bus page" width="240" height="240" loading="lazy"></div><figcaption><b>PHASER / CHORUS</b><span>Follow the movement of the modulation.</span></figcaption></figure>
+<figure><div class="screen"><img src="assets/lfo.png" data-motion="assets/lfo.gif" alt="LFO shows its shape and motion over time" width="240" height="240" loading="lazy"></div><figcaption><b>LFO</b><span>See the modulation cycle as it runs.</span></figcaption></figure>
+<a class="engine-card guide-card" href="manual/#shape">
+  <span class="guide-card-face" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 9v17M16 9C13 6 8 5 4 6v16c4-1 9 0 12 4 3-4 8-5 12-4V6c-4-1-9 0-12 3Z"/></svg></span>
+  <span class="engine-card-caption"><b class="engine-card-name">Learn more</b><span class="engine-zoom" aria-hidden="true">↗</span><span class="engine-card-note">Envelopes, modulation and effects</span></span>
+</a>
+</div>
+</section>
+<section class="shell section compact" id="patterns">
+<div class="section-head"><div><p class="label">03 / PUT IT IN MOTION</p><h2>A place for the sound to go.</h2></div><p>Use the step sequencer, record automation or let GEN draft a bass, chords and melody. HORTATOR, LXR and KW KICK can make their own one-track patterns.</p></div>
+<a class="text-link" href="manual/#sequence">Sequencing and GEN in the manual →</a>
+</section>
+<section class="shell section sibling">
+<div><p class="label">SAME INSTRUMENT / TWO FIRMWARES</p><h2>Two sides of the FM-1.</h2></div>
+<a href="../Rhythmer/#home"><img src="rhythmer-mark.svg" alt="" width="27" height="27"><span><b>RHYTHMER</b><small>Sound into motion. Make the groove.</small></span><span aria-hidden="true">↗</span></a>
+</section>
+</main>
+<footer class="shell foot"><span>JAZZY / BY JAZZY RHYTHMER</span><a href="manual/">Manual</a><a href="installer/">Install</a><a href="manual/#lxr-credits">Credits</a><a href="https://github.com/JazzyRhythmer/Jazzy">Source ↗</a><a href="../Rhythmer/">Rhythmer ↗</a></footer>
+</body>
+</html>

@@ -1,0 +1,2 @@
+bc2a97219635380ac8e4fd28bc471dd7a8cf088fe8cab26d84ee6a9902f652fd  JAZZY-0.1.0-beta.1.fwsc
+db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a  official-v15/FM-1_015.fwsc

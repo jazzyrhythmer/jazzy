@@ -1,0 +1,18 @@
+{
+  "jazzy": {
+    "url": "../downloads/JAZZY-0.1.0-beta.1.fwsc",
+    "bytes": 909949,
+    "sha256": "bc2a97219635380ac8e4fd28bc471dd7a8cf088fe8cab26d84ee6a9902f652fd",
+    "product": "FM-1_900",
+    "breaks": [
+      "d626dc8552a528fee364d44dd1699b4f04bd39ccfd3bafe2f281d20819cbf4fa",
+      "f6caa6dd204dd7ede4fa6c305ac7c0f40a1416dfb641614b611bdd6ff3411a5a"
+    ]
+  },
+  "stock": {
+    "url": "../downloads/official-v15/FM-1_015.fwsc",
+    "bytes": 699956,
+    "sha256": "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a",
+    "product": "FM-1_015"
+  }
+}

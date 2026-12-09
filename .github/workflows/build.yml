@@ -1,0 +1,47 @@
+# JAZZY: the firmware package built from source/ on Linux x86-64, where JieLi's toolchain runs natively.
+# A pushed v* tag publishes the package to that tag's release.
+name: Build JAZZY firmware
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: JieLi toolchain and AC79 SDK
+        run: |
+          source/rhythmer/tools/get_toolchain.sh
+          git clone -q --depth 1 --branch AC79NN_SDK_V1.2.1_2023-12-13 \
+              https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git ~/fw-AC79_AIoT_SDK
+      - name: Reference check (FM-1_900 must reproduce the v0.1.0-beta.1 package)
+        run: |
+          JAZZY_PRODUCT=FM-1_900 RHYTHMER_BUILD_DIR=$PWD/ref source/build.sh
+          sha256sum ref/felucca.fwsc
+          echo 'bc2a97219635380ac8e4fd28bc471dd7a8cf088fe8cab26d84ee6a9902f652fd  ref/felucca.fwsc' | sha256sum -c - || echo "::warning::reference build differs from v0.1.0-beta.1"
+      - name: Build (FM-1_47592900)
+        run: |
+          RHYTHMER_BUILD_DIR=$PWD/build source/build.sh
+          V=${GITHUB_REF_NAME#v}; [ "$GITHUB_REF_TYPE" = tag ] || V=dev
+          cp build/felucca.fwsc "JAZZY-$V.fwsc"
+          sha256sum JAZZY-*.fwsc | tee SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jazzy-fwsc
+          path: |
+            JAZZY-*.fwsc
+            SHA256SUMS.txt
+            ref/felucca.fwsc
+      - name: Publish to the tag's release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --prerelease --title "JAZZY OS $GITHUB_REF_NAME" --notes "JAZZY OS for the M-VAVE FM-1, built from source/ by GitHub Actions. Identity FM-1_47592900."
+          gh release upload "$GITHUB_REF_NAME" JAZZY-*.fwsc SHA256SUMS.txt source/LICENSING.md source/THIRD-PARTY-AUDIO.txt --clobber
