@@ -1,9 +1,12 @@
 {
   "what": "JAZZY turns the FM-1 into a sound exploration instrument with 31 engines and over 1,200 factory sounds. Play analog, FM, wavetable and drum voices, chop breaks, and build patterns with one sound per track in four- or six-track mode.",
   "author": "Jazzy Rhythmer",
-  "kinds": ["groove"],
+  "kinds": [
+    "groove"
+  ],
   "play": "https://jazzyrhythmer.github.io/jazzy/emulator/",
   "cheat": "https://jazzyrhythmer.github.io/jazzy/manual/#quick",
   "image": "jazzy-hub-card.png",
-  "color": "#E7B866"
+  "color": "#E7B866",
+  "sounds": "licensed: Amen (The Winstons, Amen Brother, 1969, via Amenity) and Think (Lyn Collins, Think (About It)) break loops, not cleared, rights with their owners"
 }
